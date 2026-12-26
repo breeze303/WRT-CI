@@ -98,22 +98,6 @@ if [ -d *"luci-app-netspeedtest"* ]; then
 	cd $PKG_PATH && echo "netspeedtest has been fixed!"
 fi
 
-# 2. 执行替换
-sed -i "s/$OLD_HASH/$NEW_HASH/g" "$FILE"
-sed -i 's|\.\./\.\./lang/rust/rust-package\.mk|$(TOPDIR)/feeds/packages/lang/rust/rust-package.mk|g' "$FILE"
-
-# 3. 验证结果
-if grep -q "$NEW_HASH" "$FILE"; then
-    echo -e "\033[32m✅ 修改成功！\033[0m"
-    echo "当前文件中的哈希值配置如下："
-    grep -i "HASH" "$FILE" --color=always
-else
-    echo -e "\033[31m❌ 修改失败！\033[0m"
-    echo "未在文件中找到新哈希值，请检查文件路径或旧哈希值是否正确。"
-    echo "当前文件内容："
-    grep -i "HASH" "$FILE"
-fi
-
 # 修改 v2ray-geodata 下载源与版本
 V2RAY_GEODATA_FILE="../feeds/packages/net/v2ray-geodata/Makefile"
 if [ -f "$V2RAY_GEODATA_FILE" ]; then
